@@ -1,0 +1,97 @@
+c2.2546056
+
+=================================
+Dùng để nhập chuỗi vào và in ra chuỗi mà mình đã nhập 
+
+Thêm vào đó ở vòng lặp sẽ kiểm tra các kí tự 
+
+
+* if (str[i] >= 'A' && str[i] <= 'Z') str[i] += 32;  : Dòng điều kiện này sẽ chuyển ký tự viết hoa thành kí tự viết thuờng 
+
+* Sau đó ở điều kiện dưới sẽ kiểm tra các kí tự trong chuỗi kí tự đã nhập ban đầu xem có phải là nguyên âm ko ? 
+
+Nếu là nguyên âm thì bộ đếm cnt sẽ +1 và sau đó in ra
+
+
+char str[100];
+int i, cnt = 0;
+
+
+printf("str input >> ");
+gets(str);
+printf("str output >> %s\n",str);
+
+for (i = 0; i < strlen(str); i++) {
+	if (str[i] >= 'A' && str[i] <= 'Z') str[i] += 32;
+
+	if (str[i] == 'a' || str[i] == 'e' || str[i] == 'i' || str[i] == 'o' || str[i] == 'u')
+		cnt++;
+}
+printf("모음수 >> %d 개\n", cnt);
+
+
+=================================
+* Tạo 1 mảng gồm 10 phần tử sau đó se random giá trị bằng srand(time(NULL));
+
+* Sau đó tạo vòng lặp 
+
+* Tạo giá trị random từ 1 đến 100 bằng  arr[i] = rand() % 100 + 1;
+
+Sau đó vòng lặp chạy và in ra 10 số random 
+
+* if (i == 0) { max = min = arr[i]; } : Sẽ cho max và min cùng bằng số đầu tiên trong mảng để so sánh 
+
+* min = (min > arr[i] ? arr[i] : min);    : nhiệm vụ tìm số nhỏ nhất
+
+Nếu số trước lớn hơn số sau thì sẽ lấy số sau,và ngược lại 
+ 
+
+Ví dụ arr[0] = 53 
+     arr[1] = 2 
+
+Điều kiện sẽ so sánh  thấy 53 > 2 -> mốc min tiếp theo sẽ = 2
+
+* max = (max < arr[i] ? arr[i] : max);  : Tương tự như min chỉ khác dấu so sánh 
+
+* printf("%d ", arr[i]); : In ra các phần tử đã random 
+ 
+* printf("\nMAX = %d / MIN = %d\n", max, min);   : In ra max và min sau khi vòng lặp kết thúc
+ 
+
+
+
+int arr[10] = { 0 }, max = 100, min = 0, i;
+
+srand(time(NULL));
+
+for (i = 0; i < 10; i++) {
+	arr[i] = rand() % 100 + 1;
+
+	if (i == 0) { max = min = arr[i]; }
+	min = (min > arr[i] ? arr[i] : min);
+	max = (max < arr[i] ? arr[i] : max);
+	printf("%d ", arr[i]);
+}
+printf("\nMAX = %d / MIN = %d\n", max, min);
+return 0;
+
+
+
+================================
+
+
+char first[100], str[100], i;
+
+printf("str input >> ");
+gets(first);
+
+
+for (i = 0; i < 4; i++) {
+	printf("str input >> ");
+	gets(str);
+
+	if (strcmp(first, str) > 0) strcpy_s(first, sizeof(first), str);
+}
+printf("사전순으로 가장 앞에 나오는 문자열 = %s\n", first);
+return 0;
+

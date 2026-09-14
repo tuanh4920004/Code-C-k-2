@@ -1,0 +1,67 @@
+c2.2546056.3
+
+================================
+Code nhập 1 chuỗi,in ra c á c chữ số co trong chuỗi và đếm số chữ cái in hoa 
+
+
+
+
+char str[20];
+int i, cnt = 0;
+
+printf(" >> ");
+gets(str);
+
+for (i = 0; i < strlen(str); i++) {
+ if (str[i] >= '0' && str[i] <= '9') printf("%c ", str[i]);
+ if (str[i] >= 'A' && str[i] <= 'Z') cnt++;
+}
+printf("\n대문자 는 총 %d개\n", cnt);
+
+=================================
+
+
+
+char str[20];
+int i, cnt1 = 0, cnt2 = 0, cnt3 = 0;
+
+printf(" >> ");
+gets(str);
+
+for (i = 0; i < strlen(str); i++) {
+ if (str[i] >= '0' && str[i] <= '9') printf("%c ", str[i]);
+ if (str[i] >= 'A' && str[i] <= 'Z') cnt1++;
+ if (str[i] >= 'a' && str[i] <= 'z') cnt2++;
+ if (str[i] == ' ') cnt3++;
+}
+printf("\n대문자 는 총 %d개\n", cnt1);
+printf("소문자는 총 %d개\n", cnt2);
+printf("어절은 총 %d\n", cnt3);
+
+
+=================================
+
+
+
+int m, total = 0, mny=0 ;
+
+while (1) {
+ printf("메뉴입력 : 1. 생수 700 - 2.사이다 1200 - 3. 콜라 1500 - 4.환타 1300 - 5.종료 >> ");
+ scanf_s("%d", &m);
+
+ switch (m) {
+ case 1: total += 700; break;
+ case 2: total += 1200; break;
+ case 3: total += 1500; break;
+ case 4: total += 1300; break;
+ case 5: 
+  printf("총 금액 : %d\n", total);
+  while (mny < total){
+	 printf("돈 입력 : "); scanf_s("%d", &mny);
+ }
+printf("잔돈 : %d\n", mny - total);
+return;
+ }
+ 
+
+}

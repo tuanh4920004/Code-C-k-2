@@ -1,0 +1,136 @@
+c2.2546056.5
+
+
+
+=================================
+
+
+
+#include<math.h>
+#include <stdio.h>
+#include <stdlib.h >
+#include <time.h>
+#include <string.h>
+
+void Prt(char n[], int a);
+
+void main() {
+	int i = 22;
+	Prt("홍길동", i);
+
+}
+
+void Prt(char n[], int a) { //함수 선언 & 함수 정의
+	printf("난 %s이고 나이는 %d살이야\n", n, a);
+}
+
+
+=================================
+
+
+
+
+int add(int a, int b) { return (a + b); }
+int sub(int a, int b) { return (a - b); }
+int mul(int a, int b) { return (a * b); }
+int divide(int a, int b) { return (a / b); }
+
+
+
+void main() {
+	// add() : 1 + 2 = 3
+	//int a, b, c = 0;
+	//printf(">> ");
+	//scanf_s("%d", &a);
+	//
+	//printf(">> ");
+	//scanf_s("%d", &b);
+	//
+	//Cal(a, b);
+	
+}
+
+void Cal(int a, int b) {
+	printf("%d + %d = %3d\n", a, b, add(a,b));
+	printf("%d - %d = %3d\n", a, b, sub(a,b));
+	printf("%d x %d = %3d\n", a, b, mul(a,b));
+	printf("%d / %d = %3d\n", a, b, divide(a,b));
+}
+
+=================================
+
+
+double power(double x, double y) {
+	int i;
+	double result = 1;
+	for (i = 1; i <= y; i++) {
+		result *= x;
+	}
+	return result;
+}
+
+void main() {
+
+	//power : tinh a^b
+
+	int a, b;
+	printf(">> ");
+	scanf_s("%d", &a);
+
+	printf(">> ");
+	scanf_s("%d", &b);
+
+	printf("%d^%d = %10.2lf", a, b, power(a, b));
+}
+================================
+
+nt forSum(int start, int end) {
+	int i = 0, sum = 0;
+
+	for (i = start; i <= end; i++) {
+		sum += i;
+	}
+	return sum;
+}
+
+void main() {
+	// 1 ~ 100 합계 함수 : 매개변수 start / end sum return 
+
+	int start, end;
+	printf(">> ");
+	scanf_s("%d", &start);
+
+	printf(">> ");
+	scanf_s("%d", &end);
+
+	printf("%d ~ %d sum = %d\n",start,end,forSum(start, end));
+}
+
+=================================
+
+int forSum(int start, int end, int su) {
+	int i = 0, sum = 0;
+
+	for (i = start; i <= end; i++) {
+		if (i % su == 0) {
+			sum += i;
+		}
+	}
+	return sum;
+}
+
+void main() {
+	// 1 ~ 100 합계 함수 : 매개변수 start / end sum return 
+
+	int start, end, su;
+	printf(">> ");
+	scanf_s("%d", &start);
+
+	printf(">> ");
+	scanf_s("%d", &end);
+
+	printf(">> ");
+	scanf_s("%d", &su);
+
+	printf("%d ~ %d sum = %d\n",start,end,forSum(start, end, su));
+}

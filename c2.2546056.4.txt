@@ -1,0 +1,84 @@
+c2.2546056.4
+
+=================================
+
+
+int dice[3] = { 0 },i = 0,j = 0, max = -1,s;
+
+srand(time(NULL));
+
+for (i = 0; i < 3; i++) {
+ printf("%d번째 사람 >> ", i + 1);
+ for (j = 0; j < 3; j++) {
+  s = rand() % 6 + 1;
+  dice[i] += s;
+  printf("%d ", s);
+ }
+ max = (max < dice[i]) ? dice[i] : max;
+ puts("");
+
+}
+printf("** %d번째 사람이 합이 %d로 승리!!\n",i,max);
+
+
+=================================
+
+
+int dice[3] = { 0 },i = 0,j = 0, max = -1,s,use;
+
+srand(time(NULL));
+
+while (i < 3) {
+ printf("%d번째 사람 >> ", i + 1);
+ j = 0;
+ do {
+  s = rand() % 6 + 1;
+  dice[i] += s;
+  printf("%d ", s);
+  j++;
+ } while (j < 3);
+		
+ 
+ //max = (max < dice[i]) ? dice[i] : max;
+ if (max < dice[i]) {
+  max = dice[i];
+  use = i + 1;
+ }
+ puts("");
+
+ i++;
+
+}
+printf("** %d번째 사람이 합이 %d로 승리!!\n",use,max);
+
+
+=================================
+
+
+char id[10] = "", domain[10] = "", email[50] = ""; int d1, d2;
+d1 = d2 = 0;
+
+printf("아이디 >> ");
+scanf_s("%s", id, sizeof(id));
+printf("도메인 >> ");
+scanf_s("%s", domain, sizeof(domain));
+
+strcpy_s(email, sizeof(email), id);
+strcat_s(email, sizeof(email), "@");
+strcat_s(email, sizeof(email), domain);
+
+printf("선택 : 1. 회사 - 2.연구소 - 3.협회 - 4.교육기관 >> "); scanf_s("%d", &d1);
+switch (d1) {
+case 1: strcat_s(email, sizeof(email), ".co."); break;
+case 2: strcat_s(email, sizeof(email), ".re."); break;
+case 3: strcat_s(email, sizeof(email), ".org."); break;
+case 4: strcat_s(email, sizeof(email), ".ac."); break;
+
+}
+printf("선택 : 1.한국 - 2.일본 >> "); scanf_s("%d", &d2);
+
+switch (d2) {
+case 1: strcat_s(email, sizeof(email), "kr"); break;
+case 2: strcat_s(email, sizeof(email), "jp"); break;
+}
+puts(email);

@@ -1,0 +1,102 @@
+c2.2546056.2
+
+
+=================================
+Nhập giá trị tháng vào để in ra xem là mua nào
+
+Nếu quá giá trị sẽ hiện nhập lại 
+
+//월을 입력 -> 3-5 : 봄 ; 6-8: 여름 ; 9-11 : 가을 ; 12 - 2 : 겨울
+
+//int m;
+//printf("월 입력 >> ");
+//scanf_s("%d", &m);
+//
+//switch(m) {
+//case 3:case 4:case 5: printf("%d월은 봄이다.\n", m); break;
+//case 6:case 7:case 8: printf("%d월은 여름이다.\n", m); break;
+//case 9:case 10:case 11: printf("%d월은 가을이다.\n", m); break;
+//case 12:case 1:case 2: printf("%d월은 겨울이다.\n", m); break;
+//default: puts("월 입력 오류!");
+//
+//}
+
+
+=================================
+
+// su >> 456 ->  4 5 6, 함 : 15 
+int su, a = 100,i,sum= 0;
+
+printf("su >> ");
+scanf_s("%d", &su);
+
+for (i = 1; i < 4; i++) {
+	printf("%d ", su / a);
+	sum += su / a;
+	su = su % a; // su %= a;
+	a = a / 10; // a /= 10
+}
+printf("\n Sum = %d\n", sum);
+
+
+=================================
+
+//double kor, eng, math, avg;
+//
+//printf("kor eng math >> ");
+//scanf_s("%lf %lf %lf", &kor, &eng, &math);
+//
+//avg = (kor + eng + math) / 3.0;
+//printf("avg = %.2lf\n", avg);
+//
+//if (kor == 0 || eng == 0 || math == 0) puts("제수강이 필요한");
+//else if (avg < 45 || kor < 40 || eng < 40 || math < 40) puts("Non-Pass이며 7시간 추가 공부해야 함");
+//else puts("Pass");
+
+=================================
+
+
+int su;
+printf("su >> ");
+scanf_s("%d", &su);
+
+printf("su - 8진수 : %o / 10진수 : %d / 16진수 : %X\n", su, su, su);
+
+
+=================================
+
+double x1, y1, x2, y2, dist;
+
+printf("점A의 x y >> ");
+scanf_s("%lf %lf", &x1 , &y1);
+printf("점B의 x y >> ");
+scanf_s("%lf %lf", &x2, &y2);
+
+dist = sqrt(pow(x2 - x1, 2) + pow(y2 - y1, 2));
+printf("두 점의 거리는 %lf이다.\n", dist);
+
+================================
+
+
+int m, total = 0, mny=0 ;
+
+while (1) {
+ printf("메뉴입력 : 1. 생수 700 - 2.사이다 1200 - 3. 콜라 1500 - 4.환타 1300 - 5.종료 >> ");
+ scanf_s("%d", &m);
+
+ switch (m) {
+ case 1: total += 700; break;
+ case 2: total += 1200; break;
+ case 3: total += 1500; break;
+ case 4: total += 1300; break;
+ case 5: 
+  printf("총 금액 : %d\n", total);
+  while (mny < total){
+	 printf("돈 입력 : "); scanf_s("%d", &mny);
+ }
+printf("잔돈 : %d\n", mny - total);
+return;
+ }
+ 
+
+}

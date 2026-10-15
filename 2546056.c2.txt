@@ -1,0 +1,109 @@
+2546056.c2
+
+===============================================
+
+int BaeSu(int n, int x) {
+	if (x < n) printf("%d ", x);
+	else       printf("%d + ", x);
+
+	if (x < n) return 0;
+	else       return x + BaeSu(n, x - n);
+}
+
+
+int main(void) {
+
+	int x, n, result;
+
+	printf("n,x 순서대로 입력하시오 : ");
+	scanf_s("%d %d", &n, &x);
+
+	x = x - (x % n);
+
+	printf("1 ~ %d까지 %d의 배수들의 합 = ", x, n);
+	result = BaeSu(n, x);
+	printf(" = %d\n", result);
+
+	return 0;
+}
+
+===============================================
+
+int digitCount(int n) {
+	if (n <= 0) return 0;
+	else        return 1 + digitCount(n / 10);
+}
+int main(void) {
+
+	int n, result;
+
+	printf("n >> ");
+	scanf_s("%d",&n);
+
+	result = digitCount(n);
+	printf("%d는 %d자리 정수임\n", n, result);
+}
+
+===============================================
+
+
+int digitSum(int n) {
+	if (n <= 0) return 0;
+	else        return n % 10 + digitSum(n / 10);
+}
+
+int main(void) {
+
+	int n, result;
+
+	printf("n >> ");
+	scanf_s("%d", &n);
+
+
+	result = digitSum(n);
+	printf("= %d\n", result);
+}
+
+==============================================
+
+Cnt(int n, int x) {
+	if (n % 10 < 1)       return 0;
+	else if (n % 10 != x) return 0 + Cnt(n / 10, x);
+	else                       return 1 + Cnt(n / 10, x);
+}
+int main(void) {
+
+	int n, x, result;
+
+	printf("n >> ");
+	scanf_s("%d", &n);
+
+	printf("x >> ");
+	scanf_s("%d", &x);
+
+	result = Cnt(n, x);
+	printf("%d의 %d에서 %d ", x, n, result);
+}
+
+===============================================
+
+int YackSu(int n, int x) {
+	if (x > n)  return 0;
+	else if (n % x == 0) {
+		printf("%d ", x);
+		return 1 + YackSu(n, x + 1);
+	}
+	else        return 0 + YackSu(n, x + 1);
+}
+
+int main(void) {
+
+	int n, x = 1, result;
+
+	printf("n >> ");
+	scanf_s("%d", &n);
+
+
+	result = YackSu(n, x);
+	printf("\n%d의 약수는 총 %d개\n", n, result);
+}

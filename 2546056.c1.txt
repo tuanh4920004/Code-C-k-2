@@ -1,0 +1,157 @@
+2546056.c1
+
+===============================================
+
+
+#include <stdio.h>
+#include <math.h>
+
+
+int factorial(int n);
+
+int factorial(int n) {
+	printf("factorial(%d)\n",n);
+
+	if (n <= 1) return 1;
+	else return n * factorial(n - 1);
+}
+
+int main(void) {
+	int x = 0, result;
+
+	printf("정수를 입력하시오: ");
+	scanf_s("%d", &x);
+
+	result = factorial(x);
+	printf("%d!은 %d입니다.\n", x, result);
+
+}
+
+==============================================
+
+#include <stdio.h>
+#include <math.h>
+
+int Sum(int n);
+int factorial(int n);
+
+int factorial(int n) {
+	if (n == 1) printf("%d ", n);
+	else printf("%d x ", n);
+
+	if (n <= 1) return 1;
+	else return n * factorial(n - 1);
+}
+int Sum(int n) {
+	if (n == 1) printf("%d ", n);
+	else printf("%d + ", n);
+
+	if (n <= 1) return 1;
+	else return n + Sum(n - 1);
+}
+
+
+int main(void) {
+	int x = 0, sum, result;
+	
+	printf("정수를 입력하시오: ");
+	scanf_s("%d", &x);
+	
+	
+	printf("1 ~ %d = ", x);
+	sum = Sum(x);
+	printf("= %d\n", sum);
+
+	printf("%d! = ", x);
+	result = factorial(x);
+	printf("= %d\n", result);
+
+	
+}
+===============================================
+
+
+#include <stdio.h>
+#include <math.h>
+
+int Sum(int n);
+int factorial(int n);
+int Power(int n);
+
+int factorial(int n) {
+	if (n == 1) printf("%d ", n);
+	else printf("%d x ", n);
+
+	if (n <= 1) return 1;
+	else return n * factorial(n - 1);
+}
+int Sum(int n) {
+	if (n == 1) printf("%d ", n);
+	else printf("%d + ", n);
+
+	if (n <= 1) return 1;
+	else return n + Sum(n - 1);
+}
+
+int Power(int n) {
+	if (n == 1) printf("%d ", n*n);
+	else printf("%d + ", n*n);
+
+	if (n <= 1) return 1;
+	else return (n * n) + Power(n - 1);
+}
+
+
+
+int main(void) {
+	int x = 0, sum, result;
+	
+	printf("정수를 입력하시오: ");
+	scanf_s("%d", &x);
+	
+	
+	printf("1 ~ %d = ", x);
+	sum = Sum(x);
+	printf("= %d\n", sum);
+
+	printf("%d! = ", x);
+	result = factorial(x);
+	printf("= %d\n", result);
+
+	printf("1부터 %d^(%d)의 합 = ", x, 2);
+	result = Power(x);
+	printf("= %d\n", result);
+
+	
+}
+
+===============================================
+#include <stdio.h>
+#include <math.h>
+
+int factorial(int n);
+double Tylor(int x, int n);
+
+int factorial(int n) {
+	//if (n == 1) printf("%d ", n);
+	//else printf("%d x ", n);
+
+	if (n <= 1) return 1;
+	else return n * factorial(n - 1);
+}
+ double Tylor(int x, int n) {
+	if (n <= 1) return 1;
+	else return pow(x, n) / factorial(n) + Tylor(x, n - 1);
+}
+
+int main(void) {
+	int x = 0, result,n;
+
+	printf("x,n을 순서대로 입력하시오 : ");
+	scanf_s("%d %d", &x,&n);
+	
+	
+	printf("= %lf\n", Tylor(x, n));
+}
+
+===============================================

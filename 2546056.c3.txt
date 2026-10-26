@@ -1,0 +1,77 @@
+2546056.c3
+===============================================
+
+include <stdio.h>
+
+int max = 0;
+
+int findMAX(int a[], int n) {
+    if (n == 0)
+        return max;
+
+    if (max < a[n - 1])
+        max = a[n - 1];
+
+    return findMAX(a, n - 1);
+}
+
+int main(void) {
+    int arr[] = {1, 2, 3, 4, 5};
+    int size = sizeof(arr) / sizeof(arr[0]);
+
+    max = arr[0];
+
+    findMAX(arr, size);
+
+    printf("max = %d\n", max);
+
+    return 0;
+}
+
+===============================================
+
+include <stdio.h>
+
+int max = 0;
+int s = 0;
+
+int findMAX(int a[], int n) {
+    if (n == 0)
+        return max;
+
+    if (max < a[n - 1])
+        max = a[n - 1];
+
+    return findMAX(a, n - 1);
+}
+
+void searchIndex(int a[], int n) {
+    if (n == 0)
+        return;
+
+    if (s == a[n - 1]) {
+        printf("index = %d\n", n - 1);
+    }
+
+    searchIndex(a, n - 1);
+}
+
+int main(void) {
+    int arr[] = {1, 5, 2, 3, 4, 5, 11, 101, 1002};
+    int size = sizeof(arr) / sizeof(arr[0]);
+
+    max = arr[0];
+
+    printf("Nhap gia tri can tim s: ");
+    scanf_s("%d", &s);
+
+    findMAX(arr, size);
+    printf("Max = %d\n", max);
+
+    searchIndex(arr, size);
+
+    return 0;
+}
+
+===============================================
+

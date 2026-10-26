@@ -1,0 +1,209 @@
+2546056.c10
+
+===============================================
+
+
+#include <stdio.h>
+#include <math.h>
+
+
+int main() {
+	
+	int a = 25; char c = 'Z'; double d = 123.4567;
+
+	int* ap;    char* cp;     double* dp;
+	ap = &a;    cp = &c;      dp = &d;
+
+	printf("a = %d / &a = %u / ap = %d / &ap = %u  / *ap = %d\n", a, &a, ap, &ap, *ap);
+	printf("c = %c / &c = %u / cp = %d / &cp = %u  / *cp = %c\n", c, &c, cp, &cp, *cp);
+	printf("d = %lf / &d = %u / dp = %d / &dp = %u / *dp = %lf\n", d, &d, dp, &dp, *dp);
+
+
+	
+	return 0;
+
+
+
+}
+
+===============================================
+//int a = 25; char c = 'Z'; double d = 123.4567;
+//
+//int* ap;    char* cp;     double* dp;
+//ap = &a;    cp = &c;      dp = &d;
+//*ap = 1000;
+//printf("a = %d / &a = %u / ap = %d / &ap = %u  / *ap = %d\n", a, &a, ap, &ap, *ap); 
+//*cp = '*';
+//printf("c = %c / &c = %u / cp = %d / &cp = %u  / *cp = %c\n", c, &c, cp, &cp, *cp);
+//*dp = 1000.0001;
+//printf("d = %lf / &d = %u / dp = %d / &dp = %u / *dp = %lf\n", d, &d, dp, &dp, *dp);
+
+===============================================
+
+===============================================
+
+int main(void) {
+	char* pc;
+	int* pi;
+	double* pd;
+
+	pc = (char*)10000;
+	pi = (int*)10000;
+	pd = (double*)10000;
+
+	printf("증가 전 pc = %d, pi = %d, pd = %d\n", pc, pi, pd);
+
+	pc++;
+	pi++;
+	pd++;
+
+	printf("증가 후 pc = %d, pi = %d, pd = %d\n", pc, pi, pd);
+
+	printf("pc + 2 = %d, pi + 2 = %d, pd + 2 = %d\n", pc + 2, pi + 2, pd + 2);
+
+
+}
+
+===============================================
+
+int main(void) {
+	
+	int a = 25; char c = 'Z'; double d = 123.4567;
+	
+	int* ap;    char* cp;     double* dp;
+	ap = &a;    cp = &c;      dp = &d;
+	*ap++;
+	printf("a = %d / &a = %u / ap = %d / &ap = %u  / *ap = %d\n", a, &a, ap, &ap, *ap); 
+	*cp++;
+	printf("c = %c / &c = %u / cp = %d / &cp = %u  / *cp = %c\n", c, &c, cp, &cp, *cp);
+	*dp++;
+	printf("d = %lf / &d = %u / dp = %d / &dp = %u / *dp = %lf\n", d, &d, dp, &dp, *dp);
+
+
+	return 0;
+	
+
+
+
+}
+
+===============================================
+
+#include <stdio.h>
+#include <math.h>
+
+
+int main(void) {
+	
+	int a = 25; char c = 'A'; double d = 123.4567;
+	
+	int* ap;    char* cp;     double* dp;
+	ap = &a;    cp = &c;      dp = &d;
+	(*ap)++;
+	printf("a = %d / &a = %u / ap = %d / &ap = %u  / *ap = %d\n", a, &a, ap, &ap, *ap); 
+	(*cp)++;
+	printf("c = %c / &c = %u / cp = %d / &cp = %u  / *cp = %c\n", c, &c, cp, &cp, *cp);
+	(*dp)++;
+	printf("d = %lf / &d = %u / dp = %d / &dp = %u / *dp = %lf\n", d, &d, dp, &dp, *dp);
+
+
+	return 0;
+	
+
+
+
+}
+
+===============================================
+
+void modifi1(int     value) {
+	value = 99;
+}
+
+void modifi2(int    *value) {
+	*value = 99;
+}
+
+
+int main(void) {
+
+	int number = 1;
+
+	modifi1(number);     printf("1) number = %d\n", number);
+	modifi2(&number);    printf("2) number = %d\n", number);
+
+        return 0;
+
+}
+
+===============================================
+
+void modifi1(int     value) {
+	value = 99;
+}
+
+void modifi2(int    *value) {
+	*value = 99;
+}
+
+void HAB(int* a, int* b, int* c) {
+	*c = *a + *b;
+}
+
+int main(void) {
+
+	int number = 1, no2 = 2, dab = 0;
+
+	modifi1(number);     printf("1) number = %d\n", number);
+	modifi2(&number);    printf("2) number = %d\n", number);
+
+	// numer, no2 값 입력 -> dab = 합으로 바꿔줄 것임, 함수 이용, 메인에서 dab 출력
+
+	printf("2개의 수 입력 >> ");
+	scanf_s("%d %d", &number, &no2);
+
+	HAB(&number, &no2, &dab);
+	printf("%d + %d = %d\n",number, no2, dab);
+
+
+        return 0;
+
+
+}
+
+
+===============================================
+
+
+void swap1(int x, int y) {
+	int tmp;
+	tmp = x; x = y; y = tmp;
+}
+
+void swap2(int* x, int* y) {  // 주소 참소
+	int tmp;
+	tmp = *x; *x = *y; *y = tmp;
+}
+int main(void) {
+
+	int number = 1, no2 = 2, dab = 0;
+
+	printf("%d, %d -> ", number, no2);
+	swap1(number, no2);
+	printf("%d, %d\n", number, no2);
+
+	printf("%d, %d -> ", number, no2);
+	swap2(&number, &no2);
+	printf("%d, %d\n", number, no2);
+
+
+        return 0;
+
+}
+
+===============================================
+
+
+
+
+

@@ -2,13 +2,13 @@
 
 
 
-Định dạng	                      Dùng để in
+Định dạng	                         Dùng để in
 %d	                                    int
-%u	                             unsigned int
-%f	                   float / double khi dùng printf
+%u	                                unsigned int
+%f	                        float / double khi dùng printf
 %c	                                   Ký tự
-%s	                              Chuỗi ký tự
-%p	                             Địa chỉ con trỏ
+%s	                                 Chuỗi ký tự
+%p	                                Địa chỉ con trỏ
 ================================================
 
 

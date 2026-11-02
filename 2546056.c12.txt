@@ -1,0 +1,250 @@
+2546056.c12
+
+===============================================
+
+int main(void) {
+
+	int a = 25;
+	int* ap;
+	ap = &a;
+
+	printf("a : %d / ap = %d / &a : %u / &ap = %u\n", a, *ap, &a, &ap);
+}
+
+===============================================
+
+int main(void) {
+
+	char str1[] = "Hello C Language";
+	char* str2 = "Hello C Language";
+
+	str1[5] = '@';
+	printf("%s \n", str1);
+	printf("%s \n", str2);
+}
+
+===============================================
+
+int main(void) {
+
+	char str1[] = "Hello C Language";
+	char* str2 = "Hello C Language";
+
+	//str1[5] = '@';
+	printf("%s | %c \n", str1, *str1);
+	printf("%s | %c \n", str2, *str2);
+
+}
+
+===============================================
+
+int main(void) {
+
+	char str1[] = "Hello C Language";
+	char* str2 = "Hello C Language";
+
+	//str1[5] = '@';
+	printf("%s | %c | %u \n", str1, *str1, &str1[0]);
+	printf("%s | %c | %u \n", str2, *str2, &str2[0]);
+}
+
+===============================================
+
+int main(void) {
+
+	char str1[] = "Hello C Language";
+	char* str2 = "Hello C Language";
+	char* p = str1;
+	int count = 0;
+
+	while (*p != '\0') {
+		count++;
+		p++;
+	}
+
+	printf("문자열 길이 = %d\n", count);
+}
+
+===============================================
+
+int main(void) {
+
+	char str1[] = "Hello C Language";
+	char* str2 = "Hello C Language";
+	char* p = str1;
+	int count = 0;
+
+	while (*p != '\0') {
+		if (*p == 'a')count++;
+		p++;
+	}
+
+	printf("문자열 길이 = %d\n", count);
+}
+
+===============================================
+
+int main(void) {
+
+	char str1[] = "Hello C Language";
+	char* str2 = "Hello C Language";
+	char* p = str1;
+	int count = 0;
+
+	while (*p != '\0') {
+		if (*p == 'a' || *p == 'e' || *p == 'i' || *p == 'o' || *p == 'u')count++;
+		p++;
+	}
+
+	printf("문자열 길이 = %d\n", count);
+
+}
+
+===============================================
+
+int main(void) {
+
+	char str1[] = "HELLO C LANGUAGE";
+	char* str2 = "HELLO C LANGUAGE";
+	char* p = str1;
+	int count = 0;
+
+	while (*p != '\0') {
+		if(*p >= 'A' && *p <= 'Z') * p += 32;
+		if (*p == 'a' || *p == 'e' || *p == 'i' || *p == 'o' || *p == 'u')count++;
+		p++;
+	}
+
+	printf("문자열 길이 = %d\n", count);
+
+}
+
+===============================================
+
+int main(void) {
+	char str1[] = "HELLO C Language";
+	char str2[30];
+	char* p1 = str1;
+	char* p2 = str2;
+
+	while (*p1 != '\0') {
+		*p2 = *p1;
+		p1++;
+		p2++;
+	}
+	*p2 = '\0';
+	printf("문자열 = %s\n", str2);
+}
+
+===============================================
+
+int main(void) {
+	char str1[] = "HELLO C Language";
+	char str2[30];
+	char* p1 = str1;
+	char* p2 = str2;
+
+	while (*p1 != '\0') {
+		if (*p1 != ' ') {
+			*p2 = *p1;
+			p1++;
+			p2++;
+		}
+		else { p1++;}
+	}
+	*p2 = '\0';
+	printf("문자열 = %s\n", str2);
+
+===============================================
+
+int main(void) {
+	char* fruit[] = { "melon","grape","orange","banana","apple" };
+	int i;
+
+	for (i = 0; i < 5; i++) printf("%s\n", fruit[i]);
+}
+
+===============================================
+
+int main(void) {
+	char* fruit[] = { "melon","grape","orange","banana","apple" }, *temp;
+	int i,j;
+
+	for (i = 0; i < 5; i++) {
+		for (j = i + 1; j < 5; j++) {
+			if (strcmp(fruit[i], fruit[j]) > 0) {
+				temp = fruit[i];
+				fruit[i] = fruit[j];
+				fruit[j] = temp;
+			}
+		}
+	}
+
+
+	for (i = 0; i < 5; i++) printf("%s\n", fruit[i]);
+}
+
+===============================================
+
+int main(void) {
+	char* fruit[] = { "melon","grape","orange","banana","apple" }, *temp;
+	int i,j;
+
+	for (i = 0; i < 5; i++) {
+		for (j = i + 1; j < 5; j++) {
+			if (strcmp(fruit[i], fruit[j]) < 0) {
+				temp = fruit[i];
+				fruit[i] = fruit[j];
+				fruit[j] = temp;
+			}
+		}
+	}
+
+
+	for (i = 0; i < 5; i++) printf("%s\n", fruit[i]);
+}
+
+===============================================
+
+void sorString(char* fruit[]) {
+	int i, j;
+	char* temp;
+	for (i = 0; i < 5; i++) {
+		for (j = i + 1; j < 5; j++) {
+			if (strcmp(fruit[i], fruit[j]) < 0) {
+				temp = fruit[i];
+				fruit[i] = fruit[j];
+				fruit[j] = temp;
+			}
+		}
+	}
+}
+
+int main(void) {
+	char* fruit[] = { "melon","grape","orange","banana","apple" }, *temp;
+	int i,j;
+
+	sortString(fruit);
+
+	for (i = 0; i < 5; i++) printf("%s\n", fruit[i]);
+}
+===============================================
+
+oid Count(char* p, int* count) {
+	while (*p != '\0') {
+		if (*p >= 'A' && *p <= 'Z') *p += 32;
+		if (*p == 'a' || *p == 'e' || *p == 'i' || *p == 'o' || *p == 'u')(*count)++;
+		p++;
+	}
+}
+int main(void) {
+	char str1[] = "HELLO C Language";
+	char* str2 = "HELLO C Language";
+	char* p = str1;
+	int count = 0;
+	
+	Count(p, &count);
+	
+	printf("모음의 개수 = %d\n", count);
+}
+

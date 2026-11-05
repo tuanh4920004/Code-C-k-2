@@ -1,0 +1,86 @@
+2546056.c13
+
+===============================================
+
+void countDigit(char* s, int* c) {
+	//int i;
+	//for (i = 0; *s != '\0'; i++) {}
+	while (*s != '\0') {
+		if (*s >= '0' && *s <= '9') (*c)++;
+		s++;
+	}
+}
+int main(void) {
+	//Q1 : 무자열 속 숫자 개수 세기
+	char str[] = "C2026fsdfsdfs123454~~$#%";
+	int c = 0;
+
+	countDigit(str, &c);
+	printf("숫자의 개수 = %d( 총 %d개 )\n", c, strlen(str));
+===============================================
+
+void swapChar(char *s) {// Q2
+	char temp;
+
+	temp = *(s + 0);
+	*(s + 0) = *(s + (strlen(s) - 1));
+	*(s + (strlen(s) - 1)) = temp;
+
+}
+
+int main(void) {
+
+        char str[] = "C2026fsdfsdfs123454~~$#%";
+        int c = 0;
+
+        swapChar(str);
+        printf("str >> %s \n", str);
+
+}
+
+===============================================
+
+void separater(char* s, char* d, char* a) { // Q3
+	while (*s != '\0') {
+		if (*s >= '0' && *s <= '9') { *d = *s; d++; }
+		else if ((*s >= 'A' && *s <= 'Z') || (*s >= 'a' && *s <= 'z')) { *a = *s; a++; }
+		s++;
+	}
+
+
+}
+
+int main(void) {
+        char str[] = "C2026fsdfsdfs123454~~$#%", digit[30] = "", alpha[30] = "";
+        int c = 0;
+
+        separater(str, digit, alpha);
+        printf("숫자 : %s\n알파벳 : %s\n", digit, alpha);
+
+}
+
+===============================================
+
+
+char* longestString(char* s[]) {
+	int i, max = 0;
+	char* temp = "";
+
+	for (i = 0; i < 4; i++) {
+		if (max < strlen(s[i])) {
+			max = strlen(s[i]);
+			temp = s[i];
+		}
+		
+	}
+	return temp;
+}
+
+int main(void) {
+      char* words[] = { "C","Programming","Pointer","Function" }, temp[30] = "";
+      strcpy_s(temp, sizeof(temp), longestString(words));
+      printf("가장 긴 문자열 : %s\n",temp);
+
+}
+
+===============================================

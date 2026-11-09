@@ -1,0 +1,225 @@
+2546056.c14
+
+===============================================
+
+
+struct student {
+	int number;
+	char name[10];
+	double grade;
+};
+
+int main(void) {
+	struct student s1 = { 24,"Kim",4.35 };
+
+	printf("%d | %s | %d\n", s1.number, s1.name, s1.grade);
+}
+
+================================================
+
+struct student {
+	int number;
+	char name[10];
+	double grade;
+}; 
+
+int main(void) {
+	struct student s1 = { 24,"Kim",4.35 };
+
+	printf("%d | %s | %d\n", s1.number, s1.name, s1.grade);
+
+	s1.number = 20261234;
+	strcpy_s(s1.name,sizeof(s1.name), "홍길동");
+	s1.grade = 3.85;
+	printf("%d | %s | %d\n", s1.number, s1.name, s1.grade);
+}
+===============================================
+
+struct point {
+	double x, y;
+};
+
+int main(void) {
+	struct point A, B;
+	double d;
+
+	A.x = A.y = 10;
+	B.x = B.y = 20;
+	d = sqrt(pow(B.x - A.x, 2) + pow(B.y - A.y, 2));
+	printf("점 A(%2.lf,%.2lf)과 점 B(%2.lf,%.2lf)의 거리 = %lf\n",A.x,A.y,B.x,B.y, d);
+}
+
+===============================================
+
+struct point {
+	double x, y;
+};
+
+int main(void) {
+	struct point A, B;
+	double d;
+
+	//A.x = A.y = 10;
+	//B.x = B.y = 20;
+	printf("점 A : x,y >> "); scanf_s("%lf %lf", &A.x, &A.y);
+	printf("점 B : x,y >> "); scanf_s("%lf %lf", &B.x, &B.y);
+
+	d = sqrt(pow(B.x - A.x, 2) + pow(B.y - A.y, 2));
+	printf("점 A(%2.lf,%.2lf)과 점 B(%2.lf,%.2lf)의 거리 = %lf\n",A.x,A.y,B.x,B.y, d);
+}
+===============================================
+
+struct score {
+	char name[10];
+	double kor, eng, math;
+	double sum, avg;
+};
+
+int main(void) {
+	struct score s[5] = { {"김동", 85, 93, 79, 0, 0},
+				   {"영희", 78, 64, 95, 0, 0},
+				   {"소라", 78, 98, 99, 0, 0},
+				   {"민희", 90, 80, 70, 0, 0},
+				   {"철수", 76, 56, 86, 0, 0}};
+	int i;
+	
+	for (i = 0; i < 5; i++) {
+		s[i].sum = s[i].kor + s[i].eng + s[i].math;
+		s[i].avg = s[i].sum / 3.0;
+		printf("sum = %lf, avg = %lf\n", s[i].sum, s[i].avg);
+	}
+}
+
+===============================================
+
+struct score {
+	char name[10];
+	double kor, eng, math;
+	double sum, avg;
+};
+
+int main(void) {
+	struct score s[5] = { {"김동", 85, 93, 79, 0, 0},
+						  {"영희", 78, 64, 95, 0, 0},
+						  {"소라", 78, 98, 99, 0, 0},
+						  {"민희", 90, 80, 70, 0, 0},
+						  {"철수", 76, 56, 86, 0, 0}};
+	int i;
+	double max, min;
+
+	for (i = 0; i < 5; i++) {
+		s[i].sum = s[i].kor + s[i].eng + s[i].math;
+		s[i].avg = s[i].sum / 3.0;
+
+		if (i == 0) max = min = s[i].avg;
+		max = (max < s[i].avg) ? s[i].avg : max;
+		min = (min > s[i].avg) ? s[i].avg : min;
+
+		printf("sum = %lf, avg = %lf\n", s[i].sum, s[i].avg);
+	}
+	puts("----------------------------------");
+	printf("MAX = %lf / MIN = %lf\n", max, min);
+}
+===============================================
+
+struct score {
+	char name[10];
+	double kor, eng, math;
+	double sum, avg;
+};
+
+int main(void) {
+	struct score s[5] = { {"김동", 85, 93, 79, 0, 0},
+						  {"영희", 78, 64, 95, 0, 0},
+						  {"소라", 78, 98, 99, 0, 0},
+						  {"민희", 90, 80, 70, 0, 0},
+						  {"철수", 76, 56, 86, 0, 0}};
+	int i;
+	double max, min, sum[3] = { 0 };
+
+	for (i = 0; i < 5; i++) {
+		s[i].sum = s[i].kor + s[i].eng + s[i].math;
+		s[i].avg = s[i].sum / 3.0;
+
+		if (i == 0) max = min = s[i].avg;
+		max = (max < s[i].avg) ? s[i].avg : max;
+		min = (min > s[i].avg) ? s[i].avg : min;
+
+		printf("sum = %lf, avg = %lf\n", s[i].sum, s[i].avg);
+	}
+	puts("----------------------------------");
+	printf("MAX = %lf / MIN = %lf\n", max, min);
+	puts("----------------------------------");
+
+
+	for (i = 0; i < 5; i++) {
+		sum[0] += s[i].kor;
+		sum[1] += s[i].eng;
+		sum[2] += s[i].math;
+	}
+
+	printf("과목별 평균 >> ---------\n kor : %.1lf점 \n eng : %.1lf점 \n math : %.1lf점\n",
+											sum[0] / 5.0, sum[1] / 5.0, sum[2] / 5.0);
+}
+
+===============================================
+
+struct score {
+	char name[10];
+	double kor, eng, math;
+	double sum, avg;
+	char grade;
+};
+
+char stdGrade(double avg) {
+	if      (avg >= 90 && avg <= 100)  return'A';
+	else if (avg >= 80 && avg <= 89)   return'B';
+	else if (avg >= 70 && avg <= 79)   return'C';
+	else if (avg >= 60 && avg <= 69)   return'D';
+	else if (avg >= 0 && avg <= 59)    return'F';
+
+}
+
+double getMax(double max, double avg) {
+	max = (max < avg) ? avg : max;
+	return max;
+}
+
+double getMin(double min, double avg) {
+	min = (min > avg) ? avg : min;
+	return min;
+}
+int main(void) {
+	struct score s[5] = { {"김동", 85, 93, 79, 0, 0},
+						  {"영희", 78, 64, 95, 0, 0},
+						  {"소라", 78, 98, 99, 0, 0},
+						  {"민희", 90, 80, 70, 0, 0},
+						  {"철수", 76, 56, 86, 0, 0}};
+	int i;
+	double max, min, sum[3] = { 0 };
+
+	for (i = 0; i < 5; i++) {
+		s[i].sum = s[i].kor + s[i].eng + s[i].math;
+		s[i].avg = s[i].sum / 3.0;
+		//-------------------------------------------------
+		s[i].grade = stdGrade(s[i].avg);
+		//-------------------------------------------------
+		if (i == 0) max = min = s[i].avg;
+		max = getMax(max, s[i].avg);
+		min = getMin(min, s[i].avg);
+		//---------------------------------------------------------
+		printf("%s >> sum = %lf, avg = %lf, grade = %c\n",s[i].name, s[i].sum, s[i].avg, s[i].grade);
+	}
+	puts("----------------------------------");
+	printf("MAX = %lf / MIN = %lf\n", max, min);
+	puts("----------------------------------");
+
+
+	for (i = 0; i < 5; i++) {
+		sum[0] += s[i].kor;
+		sum[1] += s[i].eng;
+		sum[2] += s[i].math;
+	}
+
+	printf("과목별 평균 >> ---------\n kor : %.1lf점 \n eng : %.1lf점 \n math : %.1lf점\n",
+											sum[0] / 5.0, sum[1] / 5.0, sum[2] / 5.0);

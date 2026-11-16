@@ -1,0 +1,133 @@
+2546056.c15
+
+================================================
+
+truct point {
+	double x, y;
+};
+
+struct score {
+	char name[10];
+	double kor, eng, math;
+	double sum, avg;
+	char grade;
+};
+
+struct student {
+	char ID[10];
+	char name[20];
+	double score;
+};
+struct vector get_vector_sum(struct vector a, struct vector b);
+
+struct vector {
+	double x, y;
+};
+
+struct vector get_vector_sum(struct vector a, struct vector b) {
+	struct vector result;
+
+	result.x = a.x + b.x;
+	result.y = a.y + b.y;
+
+	return result;
+}
+
+struct vector get_unit_vector(struct vector v);
+
+struct vector get_unit_vector(struct vector v) {
+
+	struct vector result;
+
+	result.x = (v.x) / sqrt(pow(v.x, 2) + pow(v.y, 2));
+	result.y = (v.y) / sqrt(pow(v.x, 2) + pow(v.y, 2));
+
+	return result;
+}
+
+
+void MAX(double* max, char* name, struct vector *p);
+
+void MAX(double* max, char* name, struct student *p) {
+	if (*max < p->score) {
+		*max = p ->score;
+		strcpy_s(name, sizeof(name), p ->name);
+	}
+}
+
+int main(void) {
+	struct student s[5] = { {"2026001","홍길동",92.35},
+							{"2026002","고길동",81.73},
+							{"2026003","양아치",52.17},
+							{"2026004","박수철",35.91},
+							{"2026005","이소룡",72.33} };
+	struct student* p = s;
+	int i;
+	double sum = 0, avg, max;
+	char name[20] = "";
+
+	for (i = 0; i < 5; i++) {
+		printf("학번 = %s | 이름 = %s | 학점 = %.2lf\n", (p + i)->ID, (p + i)->name, (p + i)->score);
+		
+		sum += (p + i)->score;
+
+		if (i == 0) {
+			max = (p + i)->score;
+			strcpy_s(name, sizeof(name), (p + i)->name);
+		}
+
+		MAX(&max, name, p + i);
+		//if (max < (p + i)->score) {
+		//	max = (p + i)->score;
+		//	strcpy_s(name, sizeof(name), (p + i)->name);
+		//}
+	}
+	
+	
+	avg = sum / i;
+
+	printf("sum = %.2lf | avg = %.2lf\n", sum, avg);
+	printf("최고점 = %s의 %.2lf점\n", name, max);
+
+	for (i = 0; i < 5; i++) {
+		if (avg <= (p + i)->score) {
+			printf("학번 = %s | 이름 = %s | 학점 = %.2lf\n", (p + i)->ID, (p + i)->name, (p + i)->score);
+		}
+	}
+
+	//struct vector A = { 2.0, 3.0 };
+	//struct vector B = { 5.0, 10.0 };
+	//struct vector sum, unit;
+	//
+	//sum = get_vector_sum(A, B);
+	//printf("벡터 합 : <%.2lf, %.2lf>\n", sum.x, sum.y);
+	//
+	//unit = get_unit_vector(A);
+	//printf("A의 단위벡터 : <%.2lf, %.2lf>\n", unit.x, unit.y);
+	//
+	//unit = get_unit_vector(B);
+	//printf("B의 단위벡터 : <%.2lf, %.2lf>\n", unit.x, unit.y);
+
+
+	//struct student s[3] = {{"","",0.0}}
+	
+
+	//struct point A, B;
+	//double d;
+	//
+	////A.x = A.y = 10;
+	////B.x = B.y = 20;
+	//printf("점 A : x,y >> "); scanf_s("%lf %lf", &A.x, &A.y);
+	//printf("점 B : x,y >> "); scanf_s("%lf %lf", &B.x, &B.y);
+	//
+	//d = sqrt(pow(B.x - A.x, 2) + pow(B.y - A.y, 2));
+	//printf("점 A(%2.lf,%.2lf)과 점 B(%2.lf,%.2lf)의 거리 = %lf\n",A.x,A.y,B.x,B.y, d);
+
+	//struct student s1 = { 24,"Kim",4.35 };
+	//
+	//printf("%d | %s | %d\n", s1.number, s1.name, s1.grade);
+	//
+	//s1.number = 20261234;
+	//strcpy_s(s1.name,sizeof(s1.name), "홍길동");
+	//s1.grade = 3.85;
+	//printf("%d | %s | %d\n", s1.number, s1.name, s1.grade);

@@ -1,0 +1,179 @@
+2546056.c16
+
+typedef : 
+
+================================================
+
+union example {
+	int i;
+	char c;
+};
+int main(void) {
+	union example data;
+
+	data.c = 'A';
+	printf("data.c : %c | data.i : %i\n", data.c, data.i);
+
+	data.i = 100;
+	printf("data.c : %c | data.i : %i\n", data.c, data.i);
+
+	printf("A => %d | d => %d\n", 'A', 'd');
+}
+
+================================================
+
+struct Student {
+	int id;
+	char name[20];
+	int age;
+};
+
+union example {
+	int i;
+	char c;
+	float f;
+};
+int main(void) {
+	union example data;
+	struct Student s;
+
+	printf("구조체 크기 : %zu byte\n", sizeof(s));
+
+	printf("id  의 주소 : %p\n", (void*)&s.id);
+
+	printf("name의 주소 : %p\n", (void*)&s.name);
+
+	printf("age 의 주소 : %p\n", (void*)&s.age);
+
+
+
+	printf("공용체 크기 : %zu byte\n", sizeof(data));
+
+	printf("i의 주소 : %p\n", (void*)&data.i);
+
+	printf("c의 주소 : %p\n", (void*)&data.c);
+
+	printf("f의 주소 : %p\n", (void*)&data.f);
+
+}
+===============================================
+
+union Data {
+	int num;
+	float value;
+	char ch;
+};
+
+int main(void) {
+	union Data d;
+	int type;
+
+	printf("1. 정수 - 2. 실수 - 3. 문자 >> ");
+	scanf_s("%d", &type);
+
+	switch (type) {
+	case 1:d.num = 100;		printf("정수 : %d\n", d.num); break;
+	case 2:d.value = 3.14;  printf("실수 : %lf\n", d.value); break;
+	case 3:d.ch = 'A';      printf("문자 : %c\n", d.ch); break;
+	default:				printf("입력 오류!\n");
+	}
+]
+===============================================
+enum days {MON = 1, TUE, WED, THU, FRI, SAT, SUN};
+
+char* days_name[] = { "monday","tuesday","wednesday","thursday","friday","saturday","sunday" };
+
+
+
+int main(void) {
+	enum days d;
+	for (d = MON; d <= SUN; d++) {
+		printf("%d번째 요일의 이름은 %s입니다.\n", d, days_name[d - 1]);
+	}
+===============================================
+
+enum Menu {coffee = 1, tea, juice};
+int main(void) {
+	enum Menu choice;
+	int num;
+
+	printf("1.커피 - 2.차 - 3.주스 >> ");
+	scanf_s("%d", &num);
+
+	choice = (enum Menu)num;
+	switch(choice) {
+	case coffee: printf("커피 선택\n");   break;
+	case tea:	 printf("차 선택\n");      break;
+	case juice:  printf("주스 선택\n");   break;
+	default:     printf("입력 오류!\n");  break;
+
+	}
+}
+
+==============================================
+
+
+enum Grade {A = 65,B,C,D,F};
+int main(void) {
+	enum Grade grade = A;
+	char c;
+
+	printf("학점 >> ");
+	c = getchar();
+
+	grade = (enum Grade)c;
+
+	switch (grade) {
+	case A:    printf("우수합니다.\n");				break;
+	case B:    printf("잘했군요.\n");				break;
+	case C:    printf("보통합니다.\n");				break;
+	case D:    printf("노력이 필요합니다.\n");		break;
+	case F:    printf("재수강이 필요합니다.\n");	break;
+	default:   printf("입력 오류!\n");				break;
+	}
+}
+
+===============================================
+VD: 
+
+
+enum Grade {A = 65,B,C,D,F = 5};
+int main(void) {
+	enum Grade grade = A;
+	char c;
+
+	printf("학점 >> ");
+	c = getchar();
+
+	grade = (enum Grade)(c - 65);
+
+	switch (grade) {
+	case A:    printf("우수합니다.\n");				break;
+	case B:    printf("잘했군요.\n");				break;
+	case C:    printf("보통합니다.\n");				break;
+	case D:    printf("노력이 필요합니다.\n");		break;
+	case F:    printf("재수강이 필요합니다.\n");	break;
+	default:   printf("입력 오류!\n");				break;
+	} 
+}
+===============================================
+void setInfo(Std *p) {
+	printf("id >> ");		gets(p -> id);
+	printf("name >> ");		gets(p -> name);
+	printf("tel >> ");		gets(p -> tel);
+}
+
+int main(void) {
+	//p.455 #1
+	//학생을 나타내는 구조체 student 정의
+	//student -> 주민번호 id(string), name(string), tel(string) 구성
+	//메인에서 구조체 변수 생선하고 값을 입력받아 셋팅해주고 출력해주자
+	// 단, 입력해주는 함수 생선 및 호출: setInfo()
+
+	Std p;
+	char temp[20] = "";
+
+	setInfo(&p);
+
+	printf("id : %s\nname: %s\ntel: %s\n", p.id, p.name, p.tel);
+}

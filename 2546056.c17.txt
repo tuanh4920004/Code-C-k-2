@@ -1,0 +1,169 @@
+2546056.c17
+
+==============================================
+
+//#1: 
+ struct Student { //#1
+	 union {
+		 char number[30];
+		 char reg_number[30];
+	 };
+	 char name[20];
+	 char tel[20];
+};
+
+int main(void) {
+//struct Student s[3] = { {"20260001", "홍길동", "010-1111-2222"},
+//						{"000301-1234567", "성춘길", "010-2222-3333"},
+//						{"20260005", "고길동", "010-3333-4444"}};
+//
+//int i;
+//for (i = 0; i < 3; i++)
+//	printf("%14s %3s %s\n", s[i].number, s[i].name, s[i].tel);
+}
+
+===============================================
+
+
+typedef struct email { //#2
+	char title[100], receive[50], sender[50], content[1000], date[100];
+	int priority;
+}Email;
+
+int main(void) {
+//#2: 
+
+//Email e;
+//
+//char temp[1000];
+//
+//printf("제목         >> "); gets(temp);  strcpy_s(e.title  , sizeof(e.title)  , temp);
+//printf("받는 사람    >> "); gets(temp);  strcpy_s(e.receive, sizeof(e.receive), temp);
+//printf("보내는 사람  >> "); gets(temp);  strcpy_s(e.sender , sizeof(e.sender) , temp);
+//printf("내용         >> "); gets(temp);  strcpy_s(e.content, sizeof(e.content), temp);
+//printf("날짜         >> "); gets(temp);  strcpy_s(e.date   , sizeof(e.date)   , temp);
+//printf("우선순위     >> "); gets(temp);  scanf_s("%d", &e.priority);
+//puts("");
+//
+//printf("제목         : %s\n ",e.title  );
+//printf("받는 사람    : %s\n ",e.receive);
+//printf("보내는 사람  : %s\n ",e.sender );
+//printf("내용         : %s\n ",e.content);
+//printf("날짜         : %s\n ",e.date   );
+//printf("우선순위     : %d\n ",e.priority);
+}
+
+===============================================
+
+struct COMPLEX {
+	double a, b; //a + bi
+};
+
+struct COMPLEX addComplex(struct COMPLEX A, struct COMPLEX B){
+	struct COMPLEX C;
+	C.a = A.a + B.a;
+	C.b = A.b + B.b;
+	
+	return C;
+};
+
+int main(void) {
+	//#3: 
+	struct COMPLEX A, B, C;
+
+	printf("첫번째 복소수 (a b ) >> "); scanf_s("%lf %lf", &A.a, &A. b);
+	printf("두번째 복소수 (a b ) >> "); scanf_s("%lf %lf", &B.a, &B. b);
+
+	C = addComplex(A, B);
+	printf("더한 C = %.1lf + %.1lfi\n", C.a, C.b);
+}
+
+===============================================
+
+struct COMPLEX {
+	double a, b; //a + bi
+};
+
+struct COMPLEX addComplex(struct COMPLEX A, struct COMPLEX B){
+	struct COMPLEX C;
+	C.a = A.a + B.a;
+	C.b = A.b + B.b;
+	
+	return C;
+};
+
+void inputComplex(struct COMPLEX* A, struct COMPLEX* B) {
+	printf("첫번째 복소수 (a b ) >> "); scanf_s("%lf %lf", &A->a, &A->b);
+	printf("두번째 복소수 (a b ) >> "); scanf_s("%lf %lf", &B->a, &B->b);
+
+}
+
+int main(void) {
+	//#3: 
+	struct COMPLEX A, B, C;
+	C = addComplex(A, B);
+	printf("더한 C = %.1lf + %.1lfi\n", C.a, C.b);
+}
+
+===============================================
+
+typedef struct TIME { //#4
+	int hour, minutes, seconds;
+}sTime;
+
+void input_Time(sTime* sttTime, sTime* endTime) {
+	printf("시작 시간 (시 분 초) >> "); scanf_s("%d %d %d", &sttTime->hour, &sttTime->minutes, &sttTime->seconds);
+	printf("종료 시간 (시 분 초) >> "); scanf_s("%d %d %d", &endTime->hour, &endTime->minutes, &endTime->seconds);
+}
+
+sTime diff_Time(sTime sttTime, sTime endTime) { //#4
+	sTime diffTime;
+	diffTime.hour = endTime.hour - sttTime.hour;
+	diffTime.minutes = endTime.minutes - sttTime.minutes;
+	if (diffTime.minutes < 0) { diffTime.minutes += 60; diffTime.hour--; }
+	diffTime.seconds = endTime.seconds - sttTime.seconds;
+	if (diffTime.seconds < 0) { diffTime.seconds += 60; diffTime.minutes--; }
+
+	return diffTime;
+}
+int main(void) {
+
+	//#4:
+
+	//sTime sttTime, endTime, diffTime;
+	//input_Time(&sttTime, &endTime);
+	//diffTime = diff_Time(sttTime, endTime);
+	//
+	//printf("경과 시간 >> %2d : %2d : %2d\n", diffTime.hour, diffTime.minutes, diffTime.seconds);
+}
+===============================================
+
+
+struct employee { //#5
+	int number;
+	char name[20];
+	int age;
+	char tel[20];
+};
+
+void twenty(struct employee* e) { //#5
+	int i;
+
+	for (i = 0; i < 10; i++) {
+		if (e[i].age >= 20 && e[i].age < 30)
+			printf("%2d %4s %2d %s\n", e[i].number, e[i].name, e[i].age, e[i].tel);
+	}
+}
+int main(void) {
+	//#5: 
+
+
+
+	struct employee e[10] = { {1,"홍1",23,"111-2222"},{2,"홍2",17,"111-2222"},
+							  {3,"홍3",27,"111-2222"},{4,"홍4",19,"111-2222"},{5,"홍5",33,"111-2222"},
+							  {6,"홍5",30,"111-2222"},{7,"홍7",21,"111-2222"},{8,"홍8",37,"111-2222"},
+							  {9,"홍9",42,"111-2222"},{10,"홍10",28,"111-2222"} };
+
+	twenty(e);
+}
+

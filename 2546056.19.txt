@@ -1,0 +1,74 @@
+2546056.19
+
+
+===============================================
+
+//FILE* fp = NULL;
+//fp = fopen("sample.txt", "w");  //fopen_s(&fp,"sample.txt","w");
+//
+//
+//if (fp == NULL)   printf("파일 열기 실패\n");
+//else              printf("파일 열기 성공\n");
+//
+//fclose(fp);
+
+================================================
+
+FILE* fp;
+char str[100];
+fp = fopen("file.txt", "w");
+
+if (fp == NULL) {
+	fprintf(stderr, "파일 file.txt를 열 수 없습니다.");
+	exit(0);
+}
+
+do {
+	gets_s(str, sizeof(str));
+	fputs(str, fp);
+} while (strlen(str) != 0);
+
+fclose(fp);
+
+===============================================
+
+FILE* fp1, * fp2;
+char file1[100], file2[200], butter[100];  int c;
+
+printf("원본 파일 이름 :  ");  scanf_s("%s", file1,sizeof(file1));
+printf("복사 파일 이름 :  ");  scanf_s("%s", file2,sizeof(file2));
+
+fopen_s(&fp1, file1, "r");
+if (fp1 == NULL) {
+	fprintf(stderr, "원본 파일 %s을 열 수 없습니다.\n", file1);  return 1;
+}
+
+fopen_s(&fp2, file2, "w");
+if (fp2 == NULL) {
+	fprintf(stderr, "복사 파일 %s을 열 수 없습니다.\n", file2);  return 1;
+}
+while ((c = fgetc(fp1)) != EOF)fputc(c, fp2);
+fclose(fp1);
+fclose(fp2);
+
+}
+===============================================
+
+
+FILE* fp;
+char title[30];
+int amount, sum = 0;
+
+fp = fopen("sales.txt", "r");
+while (fscanf(fp, "%20s %d", title, &amount) == 2) {
+	printf("%15s %d\n", title, amount);
+	sum += amount;
+}
+printf("===========================\n2026.12 총매출 : %d \n", sum);
+//fprintf(fp, "2022.3.1 매출: %d \n", 200000);
+fclose(fp);
+//---------------------------------------------
+fp = fopen("sales.txt", "a");
+fprintf(fp, "===============================\n2026.12 총매출: %d \n", sum);
+fclose(fp);
+}

@@ -1,0 +1,132 @@
+2546056.20
+
+
+================================================
+
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <math.h>
+#include <string.h>
+
+
+int main(void) {
+	FILE* fp;
+	char file[100];
+	char buffer[100];
+	int line_count = 0;
+
+	printf("파일 이름 >> ");
+	gets_s(file,sizeof(file));
+
+	if ((fp = fopen(file, "r")) == NULL) {
+		printf(stderr, "파일 %s을 열 수 없습니다.\n", file);
+		return;
+	}
+
+	while (fgets(buffer, sizeof(buffer), fp) != NULL) {
+		printf("%d\t%s", line_count, buffer);
+		line_count++;
+	}
+	fclose(fp);
+}
+
+===============================================
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <math.h>
+#include <string.h>
+
+int main(void) {
+
+FILE* fp;
+char file[100];
+char buffer[100];
+int line_count = 0;
+
+printf("파일 이름 >> ");
+gets_s(file,sizeof(file));
+
+if ((fp = fopen(file, "r")) == NULL) {
+	printf(stderr, "파일 %s을 열 수 없습니다.\n", file);
+	return;
+}
+
+while (fgets(buffer, sizeof(buffer), fp) != NULL) {
+	printf("%d\t%s", line_count, buffer);
+	line_count++;
+}
+fclose(fp);
+
+printf("라인 개수 = %d\n\n", line_count);
+}
+
+===============================================
+
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <math.h>
+#include <string.h>
+
+int main(void) {
+
+FILE* fp1;
+char name[30];
+int age, salary;
+
+printf("이름 >> "); gets_s(name,sizeof(name));
+printf("나이 >> "); scanf_s("%d", &age);
+printf("월급 >> "); scanf_s("%d", &salary);
+
+fp1 = fopen("employee.txt", "w");
+fprintf(fp1, "이름 : %s\n나이 : %d\n월급 : %d\n-----------------\n", name, age, salary);
+fclose(fp1);
+}
+
+===============================================
+
+
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <math.h>
+#include <string.h>
+
+int main(void) {
+
+FILE* fp1;
+char name[30];
+int age, salary;
+
+printf("이름 >> "); gets_s(name,sizeof(name));
+printf("나이 >> "); scanf_s("%d", &age);
+printf("월급 >> "); scanf_s("%d", &salary);
+
+fp1 = fopen("employee.txt", "a");
+fprintf(fp1, "이름 : %s\n나이 : %d\n월급 : %d\n-----------------\n", name, age, salary);
+fclose(fp1);
+}
+
+===============================================
+
+FILE* fp1;
+char name[30];
+int age, salary;
+
+int main(void) {
+
+fp1 = fopen("employee.txt", "a");
+
+while (1) {
+	printf("이름 >> "); gets_s(name, sizeof(name));
+	if (strcmp(name,"") == 0) {
+		puts("종료합니다.");
+		return;
+	}
+
+	printf("나이 >> "); scanf_s("%d", &age);    getchar();
+	printf("월급 >> "); scanf_s("%d", &salary);	getchar();
+	fprintf(fp1, "이름 : %s\n나이 : %d\n월급 : %d\n-----------------\n", name, age, salary);
+}
+
+fclose(fp1);
+}
+==============================================

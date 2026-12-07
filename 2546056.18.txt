@@ -1,0 +1,113 @@
+2546056.18
+
+================================================
+
+#include <stdio.h>
+#include <math.h>
+#include <string.h>
+#define _CRT_SECURE_NO_WARNINGS
+
+
+int main(void) {
+	
+	
+	FILE* fp = NULL;
+
+	fopen_s(&fp,"test.txt", "w");
+
+	if (fp == NULL)         printf("파일 열기 실패\n");
+	else                    printf("파일 열기 성공\n");
+
+	fprintf(fp, "파일 열기 성공\n");
+
+	fclose(fp);
+}
+===============================================
+
+#include <stdio.h>
+#include <math.h>
+#include <string.h>
+#define _CRT_SECURE_NO_WARNINGS
+
+
+
+int main(void) {
+	
+	
+	FILE* fp = NULL;
+	char ch;
+
+	fopen_s(&fp,"test.txt", "r"); // fp = open()
+
+	if (fp == NULL) return 1;
+
+	while ((ch = fgetc(fp)) != EOF)
+		putchar(ch);
+
+	fclose(fp);
+}
+
+===============================================
+
+#include <stdio.h>
+#include <math.h>
+#include <string.h>
+#define _CRT_SECURE_NO_WARNINGS
+
+int main(void) {
+	
+	
+	FILE* fp = NULL;
+	char ch, str[100];
+
+	fopen_s(&fp,"test.txt", "r"); // fp = open()
+
+	if (fp == NULL) return 1;
+
+	while (ch = fgetc(str, sizeof(str), fp) != NULL)
+		printf("%s", str);
+	//while ((ch = fgetc(fp)) != EOF)
+	//	putchar(ch);
+
+	fclose(fp);
+}
+
+
+===============================================
+
+#include <stdio.h>
+#include <math.h>
+#include <string.h>
+#define _CRT_SECURE_NO_WARNINGS
+
+
+
+int main(void) {
+	
+	FILE* fp = NULL;
+	char name[30],max_name[30];
+	int age;
+	double score,max = 0,min,sum = 0;
+
+	fopen_s(&fp,"data.txt", "r");
+
+	if (fp == NULL) return 1;
+
+	while (fscanf_s(fp, "%29s %d %lf", name, sizeof(name), &age, &score) == 3) {
+		printf("%s %d %.2lf\n", name, age, score);
+		sum += score;
+		if (max < score) { max = score; strcpy_s(max_name,sizeof(max_name), name); }
+	}
+	fclose(fp);
+	printf("-------------------------------------");
+	printf("sum = %.2lf / avg = %.2lf\n", sum, sum / 3);
+	//----------------------------------------------------
+	fopen_s(&fp, "data.txt", "a");
+	fprintf(fp, "----------------------------------------\n");
+	fprintf(fp,"sum = %.2lf / avg = %.2lf\n", sum, sum / 3);
+	fprintf(fp, "-----------------------------------------\n");
+	fprintf(fp, "MAX = %.2lf / Name = %s\n", max, max_name);
+	fprintf(fp, "------------------------------------------\n");
+	fclose(fp);
+
+}
